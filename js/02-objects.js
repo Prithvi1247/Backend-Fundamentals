@@ -8,11 +8,14 @@ function createTask( id, title ){
     }
 }
 
-function updateTask(tasklist, newtasklist ){
+function updateTask(tasklist, newtask ){
+    const task = tasklist.find( t => t.id === newtask.id);
+    Object.assign(task, newtask);
+
     return {
-        ...tasklist,
-        ...newtasklist
-    };
+        success:true,
+        data : tasklist
+    }
 }
 const user = {
     id: 1,
@@ -56,4 +59,4 @@ function removeTask( tasklist, task){
 
 // console.log(tasks, {id:1, task:"newname"});
 
-console.log( removeTask( tasks, {id : 1 , task: "task1"} ))
+console.log(updateTask( tasks, {id : 1 , title: "new21"} ).data)
