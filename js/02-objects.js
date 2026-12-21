@@ -45,7 +45,15 @@ idandtitles.forEach( set => {
     tasks.push( createTask( set.id, set.task ) );
 })
 
+function removeTask( tasklist, task){
+
+    return tasklist.filter( t => !(t.id === task.id) );
+
+    return rest;
+}
+
 // console.log( tasks );
 
 // console.log(tasks, {id:1, task:"newname"});
 
+console.log( removeTask( tasks, {id : 1 , task: "task1"} ))
