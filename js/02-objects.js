@@ -1,0 +1,51 @@
+function createTask( id, title ){
+
+    return{
+        id : id,
+        title: title,
+        completed: false,
+        createdAt: new Date()
+    }
+}
+
+function updateTask(tasklist, newtasklist ){
+    return {
+        ...tasklist,
+        ...newtasklist
+    };
+}
+const user = {
+    id: 1,
+    username: "alex",
+    email: "alex@example.com",
+    password: "secret123"
+};
+
+
+function secureUserObj( user ){
+    const { password, ...rest } = user;
+    return rest;
+
+}
+console.log(secureUserObj(user));
+
+// console.log(createTask(1,"learn js"));
+
+
+const idandtitles = [
+    {id : 1 , task: "task1"},
+    {id : 2 , task: "task2"},
+    {id : 3 , task: "task3"},
+    {id : 4 , task: "task4"},
+];
+
+const tasks = [];
+
+idandtitles.forEach( set => {
+    tasks.push( createTask( set.id, set.task ) );
+})
+
+// console.log( tasks );
+
+// console.log(tasks, {id:1, task:"newname"});
+

@@ -18,11 +18,20 @@ function searchTask( tasklist, id ){
 
 function getTaskTitles( tasklist){
 
-    const titles = [] ;
-    for( const task of tasklist ){
-        titles.push(task.title);
-    }
-    return titles;
+    // const titles = [] ;
+    // for( const task of tasklist ){
+    //     titles.push(task.title);
+    // }
+    // return titles;
+
+    return tasklist.map( task => task.title);
+
+}
+
+function searchTaskbyTitle(tasklist, title){
+
+    return tasklist.filter( task => task.title.toLowerCase() === title.toLowerCase() );
+
 }
 
 
@@ -30,3 +39,4 @@ const tasks2 = tasks.filter( task => (! task.completed) )
 
 console.log(searchTask(tasks2, 3));
 console.log( getTaskTitles(tasks) );
+console.log( searchTaskbyTitle(tasks, "learn javascript") );
