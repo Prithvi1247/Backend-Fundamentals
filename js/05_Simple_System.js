@@ -34,7 +34,7 @@ function getAverageAge(users){
     //     sum += user.age;
     // }
     // return sum / users.length;
-    
+
     if (users.length === 0) return 0;
 
     const total = users.reduce(
@@ -74,6 +74,38 @@ function validateTitle( input ){
     return true;
 
 }
+
+function validateUser(user) {
+    if (!user || typeof user !== "object" || Array.isArray(user)) {
+        return {
+            valid: false,
+            message: "Invalid user object"
+        };
+    }
+
+    if (typeof user.name !== "string" || user.name.trim().length === 0) {
+        return {
+            valid: false,
+            message: "Invalid name"
+        };
+    }
+
+    if (!Number.isInteger(user.age) || user.age < 18 || user.age > 100) {
+        return {
+            valid: false,
+            message: "Age must be between 18 and 100"
+        };
+    }
+
+    if (typeof user.active !== "boolean") {
+        return {
+            valid: false,
+            message: "Active must be boolean"
+        };
+    }
+
+    return { valid: true };
+}
 //getUserById
 
 function getUserById(users, id){
@@ -101,10 +133,10 @@ function createUser(users,  user ){
 
 // Combining everything
 function registerUser(users, newUser){
-    if (!validateTitle(newUser)){
-        console.log("invalid input");
+    if (!validateUser(newUser).valid){
+        return validateUser(newUser).valid;
     }
-    if( getUserById(users, newUser.name) ){
+    if( getUserByName(users, newUser.name) ){
         console.log("User already Present!")
     }
     const newusers= createUser(users,newUser);
