@@ -1,1 +1,22 @@
-[{"id":1,"completed":false,"title":"first task"},{"id":1,"completed":false,"title":"second task"},{"id":null,"completed":false,"title":"third task"},{"id":null,"completed":false,"title":"fourth task"}]
+[
+  {
+    "id": 1,
+    "completed": false,
+    "title": "first task"
+  },
+  {
+    "id": 2,
+    "completed": true,
+    "title": "second task"
+  },
+  {
+    "id": 3,
+    "completed": false,
+    "title": "third task"
+  },
+  {
+    "id": 4,
+    "completed": false,
+    "title": "fourth task"
+  }
+]
