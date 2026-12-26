@@ -52,7 +52,7 @@ app.post("/createTask", async (req, res) => {
                     : 0;
 
     const newtask = { 
-        id: idcount ++,
+        id: idcount +1,
         completed: false,
         title: newtitle
     };
@@ -105,7 +105,7 @@ app.put("/tasks/:id" , async (req, res) => {
 
         return res.status(200).json({
             message: "Task replaced successfully",
-            task: newdata[dataIndex]
+            task: currdata[dataIndex]
         });
 
     } catch(err){
@@ -114,6 +114,67 @@ app.put("/tasks/:id" , async (req, res) => {
         });
     }
 
+})
+
+app.patch( "/tasks/:id" , async (req, res) =>{
+
+    const id = Number(req.params.id);
+    const {completed} = req.body;
+    
+    try{
+        let currData = await readData(datapath);
+        const dataIndex = currData.findIndex(task => task.id === id);
+        if(dataIndex === -1 ){
+            return res.status(404).json({
+                message: "Task not found"
+            });
+        }
+        const data = currData[dataIndex];
+
+        const newdata = {...data, completed: completed};
+        currData[dataIndex] = newdata;
+        await fs.promises.writeFile(datapath, JSON.stringify(currData,null,2));
+
+        return res.status(200).json({
+            message: "Task updated successfully",
+            task: currData[dataIndex]
+        });
+
+    }catch(err){
+        res.status(500).json({
+            message: err.message
+        });
+    }
+
+})
+
+app.delete("/tasks/:id" , async (req,res) =>{
+    const id = Number(req.params.id);
+
+    try{
+        let currData = await readData(datapath);
+        const dataIndex = currData.findIndex(t => t.id === id);
+
+        if(dataIndex === -1 ){
+            return res.status(404).json({
+                message: "Task not found"
+            });
+        }
+
+        let newarr= currData.filter(task => task.id !== id);
+
+        await fs.promises.writeFile(datapath, JSON.stringify( newarr, null,2 ));
+
+        return res.status(200).json({
+            message: "Task Deleted successfully",
+            
+        });
+
+    }catch(err){
+        res.status(500).json({
+            message: err.message
+        });
+    }
 })
 
 app.listen(PORT, () =>{

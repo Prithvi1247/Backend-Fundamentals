@@ -1,15 +1,5 @@
 [
   {
-    "id": 1,
-    "completed": false,
-    "title": "first task"
-  },
-  {
-    "id": 2,
-    "completed": true,
-    "title": "second task"
-  },
-  {
     "id": 3,
     "completed": false,
     "title": "third task"
