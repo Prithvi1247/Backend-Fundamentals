@@ -19,8 +19,33 @@ async function readData (datapath){
     }
 }
 
-app.use(express.json());
 
+
+function logger( req, res, next){
+    console.log(`${req.method} ${req.url}`);
+
+    next();
+}
+
+function authentication(req, res,next){
+    
+    const key = req.get("x-api-key");
+    
+    if(key !== "mysecret123") {
+        return res.status(401).json({
+            "message": "Unauthorized"
+        });
+    }
+    // temporarily api key saved - usually in env 
+    
+    next();
+}
+
+app.use(express.json());
+app.use(logger)
+app.use("/admin" , authentication); //route-specific middleware:
+// only on req.url == /admin
+// app.use(authentication);
 
 app.get("/", (req,res)=>{
     res.json(
@@ -177,6 +202,15 @@ app.delete("/tasks/:id" , async (req,res) =>{
     }
 })
 
+app.get("/admin" , async (req, res) =>{
+
+    return res.json({
+        "message": "admin Page"
+    })
+
+})
+
 app.listen(PORT, () =>{
     console.log("App listening on port "+PORT);
 })
+
